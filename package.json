@@ -1,9 +1,0 @@
-{
-  "name": "rk-portfolio",
-  "private": true,
-  "scripts": {
-    "dev": "node scripts/dev.cjs",
-    "build": "node scripts/build.cjs",
-    "check": "node scripts/build.cjs --check"
-  }
-}
