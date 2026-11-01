@@ -1,0 +1,21 @@
+/* Project navigation and detail pages */
+.projcard { position: relative; border-radius: 4px; transition: background-color .2s; }
+.projcard:hover, .projcard:focus-within { background: var(--paper-deep); }
+.projcard__title-link::after { content: ""; position: absolute; inset: 0; }
+.projcard__github { position: relative; z-index: 1; padding-block: 6px; }
+.projcard__hint { margin-top: 8px; color: var(--blue); font-size: 12px; font-weight: 600; }
+.project-detail { padding-block: 32px 64px; }
+.project-back { display: inline-block; margin-bottom: 28px; color: var(--blue); font-weight: 600; }
+.project-detail__header { max-width: none; margin-bottom: 28px; }
+.project-detail__header h1 { margin-bottom: 16px; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -.025em; }
+.project-detail__header p { color: var(--body); line-height: 1.75; }
+.project-detail__figure { margin: 0 0 32px; }
+.project-detail__figure img { width: 100%; max-height: 560px; object-fit: contain; background: var(--paper-deep); border: 1px solid var(--rule); border-radius: 8px; }
+.project-detail__figure figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.project-detail__section { width: 100%; max-width: none; margin-block: 32px; }
+.project-detail__section h2 { font-size: 22px; line-height: 1.3; margin-bottom: 12px; }
+.project-detail__section p, .project-detail__section li { color: var(--body); line-height: 1.8; }
+.project-detail__section li + li { margin-top: 8px; }
+.project-detail__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--blue); }
+.button--secondary:hover { background: var(--paper-deep); }
+

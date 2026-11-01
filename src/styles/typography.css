@@ -1,0 +1,57 @@
+/* Stanford-inspired typography: Source Serif headlines, Source Sans reading text.
+   Compact responsive scale adapted for this portfolio's 900px content width. */
+:root {
+  --type-display: clamp(36px, 5vw, 48px);
+  --type-section: clamp(26px, 3vw, 30px);
+  --type-subtitle: clamp(19px, 2vw, 22px);
+  --type-body: 18px;
+  --type-small: 15px;
+  --type-label: 14px;
+}
+body { font-size: var(--type-body); line-height: 1.65; }
+h1, h2, h3, h4 { text-wrap: pretty; }
+.hero__name, .project-detail__header h1 {
+  font-family: var(--serif);
+  font-size: var(--type-display);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+.panel__title, .project-detail__section h2, .sitefoot__intro h2 {
+  font-family: var(--serif);
+  font-size: var(--type-section);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+.hero__role { font-family: var(--sans); font-size: var(--type-subtitle); font-weight: 400; line-height: 1.45; }
+.siterail__brandtext { font-family: var(--serif); font-size: 22px; font-weight: 600; }
+.siterail__nav { font-size: 16px; font-weight: 600; }
+.explog__institution-title, .education-item__top h3 {
+  font-family: var(--sans); font-size: var(--type-subtitle); font-weight: 700; line-height: 1.35;
+}
+.explog__body h3, .explog__body h4, .projcard__content h3,
+.media-card__content h3, .reclist__item h3 {
+  font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: normal;
+}
+.explog__body p:not(.explog__org), .project-detail__header p:not(.eyebrow),
+.project-detail__section p, .project-detail__section li { font-size: var(--type-body); line-height: 1.7; }
+.projcard__desc, .reclist__item p, .education-item__degree, .education-item__detail,
+.hero__affiliation, .edurow__body p, .publication-stat dd { font-size: 16px; line-height: 1.6; }
+.education-item__degree, .education-item__top time { font-style: normal; }
+.edurow__time, .explog__time, .education-item__top time, .explog__org,
+.media-card__meta, .reclist__year,
+.publication-toolbar label, .publication-results, .publication-more,
+.sitefoot__links span, .sitefoot__base { font-size: var(--type-label); line-height: 1.5; }
+.eyebrow, .sitefoot__eyebrow { font-size: var(--type-label); font-weight: 700; letter-spacing: .08em; }
+.button, .projcard__github, .projcard__hint, .media-card__link,
+.publication-results button,
+.publication-empty button, .project-detail__figure figcaption { font-size: var(--type-small); line-height: 1.5; }
+.projcard__github, .media-card__link, #research .pubcard__doi { text-transform: none; letter-spacing: normal; }
+.publication-toolbar input, .publication-toolbar select { font-size: 16px; }
+.sitefoot__links strong { font-family: var(--sans); font-size: 18px; font-weight: 600; }
+@media (max-width: 700px) {
+  :root { --type-body: 16px; }
+  .hero__intro { gap: 32px; }
+}
+

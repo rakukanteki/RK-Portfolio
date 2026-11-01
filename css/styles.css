@@ -25,6 +25,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .32; background-image: radial-gradient(rgba(23, 36, 59, .09) .55px, transparent .55px); background-size: 5px 5px; z-index: -1; }
 a { color: inherit; text-decoration: none; }
+.explog__body p a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p { margin-top: 0; }
 button, input, select, textarea { font-family: inherit; }
@@ -165,9 +166,6 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
 }
 
 .pubslider { position: relative; }
-.pubslider__controls { display: flex; justify-content: flex-end; gap: 7px; margin: -50px 0 28px; }
-.pubslider__button { width: 38px; height: 38px; color: var(--blue); border: 1px solid var(--rule-dark); background: transparent; cursor: pointer; font-size: 17px; }
-.pubslider__button:hover { color: white; background: var(--blue); border-color: var(--blue); }
 .pubslider__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(315px, 380px); gap: 18px; overflow-x: auto; padding: 3px 3px 20px; scroll-snap-type: x mandatory; scrollbar-color: var(--rule-dark) transparent; scrollbar-width: thin; }
 .pubcard { display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--rule); scroll-snap-align: start; transition: transform .25s, box-shadow .25s; }
 .pubcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
@@ -180,10 +178,6 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
 .pubcard__body h3 { margin-bottom: 20px; font-size: 18px; line-height: 1.42; }
 .pubcard__doi { align-self: flex-start; margin-top: auto; color: var(--blue); font-size: 11px; font-weight: 600; text-transform: uppercase; }
 
-.writelist { margin: 0; padding: 0; list-style: none; }
-.writelist__row { display: flex; justify-content: space-between; gap: 25px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-.writelist__title { font-family: var(--serif); font-size: 19px; }
-.writelist__link { color: var(--blue); font-size: 11px; font-weight: 600; text-transform: uppercase; }
 
 /* Media outreach */
 .media__intro { max-width: 720px; margin: -14px 0 38px; color: var(--body); text-align: justify; }
@@ -210,10 +204,6 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
 .projcard__desc { width: 100%; max-width: 820px; margin-bottom: 8px; color: var(--body); font-size: 12px; line-height: 1.6; }
 .projcard__github { color: var(--blue); font-size: 10px; font-weight: 600; text-transform: uppercase; }
 
-.skillgroups { border-top: 1px solid var(--rule); }
-.skillgroup { display: grid; grid-template-columns: 200px 1fr; gap: 30px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-.skillgroup h3 { margin: 0; font-size: 17px; }
-.skillgroup p { margin: 0; color: var(--body); }
 
 .recognitions-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .reclist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; }
@@ -261,12 +251,11 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
   .hero__portrait-wrap { width: min(78vw, 310px); }
   .hero__meta { margin-top: 45px; }
   .panel { padding: 22px 0; }
-  .edurow, .explog__entry, .skillgroup { grid-template-columns: 1fr; gap: 7px; }
+  .edurow, .explog__entry { grid-template-columns: 1fr; gap: 7px; }
   .edurow { gap: 7px; }
   .edurow__body { margin-bottom: 23px; }
   .explog__entry { grid-template-areas: "time" "body"; gap: 5px; }
   .explog__entry:has(> .explog__institution-title) { grid-template-areas: "institution" "time" "body"; row-gap: 5px; }
-  .pubslider__controls { margin: 0 0 15px; }
   .pubslider__track { grid-auto-columns: min(86vw, 350px); }
   .projcard { grid-template-columns: 22px 88px minmax(0, 1fr); gap: 12px; padding: 16px 0; align-items: start; }
   .projcard__figure { width: 88px; height: 68px; }
@@ -276,7 +265,6 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
   .media-card { grid-template-columns: 22px 88px minmax(0, 1fr); gap: 12px; padding: 16px 0; }
   .media-card__visual { width: 88px; height: 68px; }
   .media-card__content h3 { font-size: 14px; }
-  .writelist__row { align-items: flex-start; }
   .sitefoot__inner, .sitefoot__base { width: calc(100% - 32px); }
   .sitefoot__inner { padding: 48px 0 40px; }
   .sitefoot__base { flex-direction: column; gap: 8px; }
@@ -580,7 +568,6 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
 }
 
 #research .pubslider { margin-top: 0; }
-#research .pubslider__controls { display: none; }
 #research .pubslider__track {
   display: grid;
   grid-auto-flow: row;
@@ -806,8 +793,7 @@ h1, h2, h3, h4 { text-wrap: pretty; }
   font-family: var(--sans); font-size: var(--type-subtitle); font-weight: 700; line-height: 1.35;
 }
 .explog__body h3, .explog__body h4, .projcard__content h3,
-.media-card__content h3, .reclist__item h3,
-.skillgroup h3, .writelist__title {
+.media-card__content h3, .reclist__item h3 {
   font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: normal;
 }
 .explog__body p:not(.explog__org), .project-detail__header p:not(.eyebrow),
@@ -821,9 +807,9 @@ h1, h2, h3, h4 { text-wrap: pretty; }
 .sitefoot__links span, .sitefoot__base { font-size: var(--type-label); line-height: 1.5; }
 .eyebrow, .sitefoot__eyebrow { font-size: var(--type-label); font-weight: 700; letter-spacing: .08em; }
 .button, .projcard__github, .projcard__hint, .media-card__link,
-.writelist__link, .publication-results button,
+.publication-results button,
 .publication-empty button, .project-detail__figure figcaption { font-size: var(--type-small); line-height: 1.5; }
-.projcard__github, .media-card__link, #research .pubcard__doi, .writelist__link { text-transform: none; letter-spacing: normal; }
+.projcard__github, .media-card__link, #research .pubcard__doi { text-transform: none; letter-spacing: normal; }
 .publication-toolbar input, .publication-toolbar select { font-size: 16px; }
 .sitefoot__links strong { font-family: var(--sans); font-size: 18px; font-weight: 600; }
 @media (max-width: 700px) {

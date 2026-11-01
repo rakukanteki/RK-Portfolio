@@ -1,8 +1,8 @@
-// ============================================================
-// Mobile nav toggle
-// ============================================================
+// Feature: navigation
+(() => {
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.querySelector('.siterail__nav');
+if (!navToggle || !navLinks) return;
 
 navToggle.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('is-open');
@@ -16,9 +16,11 @@ navLinks.querySelectorAll('a').forEach(link => {
   });
 });
 
-// ============================================================
-// Active section highlight in nav
-// ============================================================
+
+})();
+
+// Feature: active-section
+(() => {
 const sections = document.querySelectorAll('main section[id], footer[id]');
 const navByHash = {};
 document.querySelectorAll('[data-navlink]').forEach(a => {
@@ -42,6 +44,7 @@ if (document.querySelector('.project-detail')) {
   setActiveNav(window.location.hash);
 }
 
+if (!('IntersectionObserver' in window)) return;
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     const hash = '#' + entry.target.id;
@@ -55,9 +58,11 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach(section => sectionObserver.observe(section));
 
-// ============================================================
-// Publication search and filters (progressive enhancement)
-// ============================================================
+
+})();
+
+// Feature: publication-filters
+(() => {
 const publicationFilters = document.getElementById('publicationFilters');
 if (publicationFilters) {
   const cards = [...document.querySelectorAll('#publicationList .pubcard')];
@@ -114,37 +119,13 @@ if (publicationFilters) {
   publicationFilters.hidden = false;
 }
 
-// ============================================================
-// Research publications slider
-// ============================================================
-document.querySelectorAll('[data-pub-slider]').forEach(slider => {
-  const track = slider.querySelector('.pubslider__track');
-  const prevBtn = slider.querySelector('.pubslider__button--prev');
-  const nextBtn = slider.querySelector('.pubslider__button--next');
 
-  if (!track || !prevBtn || !nextBtn) return;
+})();
 
-  const getStep = () => {
-    const card = track.querySelector('.pubcard');
-    if (!card) return 320;
-    const style = window.getComputedStyle(track);
-    const gap = parseFloat(style.columnGap || style.gap || '20');
-    return card.getBoundingClientRect().width + gap;
-  };
-
-  prevBtn.addEventListener('click', () => {
-    track.scrollBy({ left: -getStep(), behavior: 'smooth' });
-  });
-
-  nextBtn.addEventListener('click', () => {
-    track.scrollBy({ left: getStep(), behavior: 'smooth' });
-  });
-});
-
-// ============================================================
-// Back to top
-// ============================================================
+// Feature: back-to-top
+(() => {
 const backToTop = document.getElementById('backToTop');
+if (!backToTop) return;
 
 window.addEventListener('scroll', () => {
   backToTop.classList.toggle('is-visible', window.scrollY > 600);
@@ -154,15 +135,19 @@ backToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// ============================================================
-// Footer year
-// ============================================================
+
+})();
+
+// Feature: footer-year
+(() => {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// ============================================================
-// Flag unfilled placeholders in the console for the site owner
-// ============================================================
+
+})();
+
+// Feature: placeholders
+(() => {
 document.querySelectorAll('[data-placeholder]').forEach(el => {
   if (el.tagName === 'A' && (el.getAttribute('href') === '#' || !el.getAttribute('href'))) {
     el.addEventListener('click', (e) => {
@@ -171,3 +156,5 @@ document.querySelectorAll('[data-placeholder]').forEach(el => {
     });
   }
 });
+
+})();

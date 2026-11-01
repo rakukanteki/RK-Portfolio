@@ -1,0 +1,17 @@
+/* Blood-red navigation and footer over a white page. */
+.siterail {
+  --ink: #fff5f0;
+  --body: #ffffff;
+  --blue: #ffd5ac;
+  --paper-deep: #650505;
+  --rule: #a34a45;
+  --rule-dark: #be7067;
+  background: #780606;
+}
+.siterail__nav.is-open { background: #780606; }
+.siterail__brandtext { color: #fff5f0; }
+.siterail__nav a.download-cv { color: #780606; }
+.sitefoot { background: #780606; border-top: 1px solid #a34a45; }
+.publication-profile { background: #091112; }
+.publication-donut::before { background: #101a19; }
+

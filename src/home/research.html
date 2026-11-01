@@ -1,0 +1,205 @@
+  <!-- ============ RESEARCH & PUBLICATIONS ============ -->
+  <section class="panel" id="research">
+    <header class="panel__head">
+      <h2 class="panel__title">Publications</h2>
+      <span class="panel__rule" aria-hidden="true"></span>
+    </header>
+
+    <!-- Publication categories and pie chart
+    <div class="publication-overview">
+      <dl class="publication-stats">
+        <div class="publication-stat">
+          <dt>Overall</dt>
+          <dd><strong>8</strong> accepted · <strong>4</strong> Under Review</dd>
+        </div>
+        <div class="publication-stat">
+          <dt>Q1 Journals</dt>
+          <dd><strong>3</strong> articles (Elsevier, Transaction, Nature).</dd>
+        </div>
+        <div class="publication-stat">
+          <dt>Conferences</dt>
+          <dd><strong>2</strong> international conference paper.</dd>
+        </div>
+        <div class="publication-stat">
+          <dt>TDRs</dt>
+          <dd><strong>3</strong> technical design reports.</dd>
+        </div>
+      </dl>
+
+      <aside class="publication-profile" aria-label="Publication profile: eight accepted and four under review">
+        <p class="publication-profile__label mono">Publication profile</p>
+        <div class="publication-profile__content">
+          <div class="publication-donut" role="img" aria-label="67 percent accepted and 33 percent under review">
+            <b class="publication-donut__value publication-donut__value--accepted" aria-hidden="true">67%</b>
+            <b class="publication-donut__value publication-donut__value--review" aria-hidden="true">33%</b>
+          </div>
+          <div class="publication-legend">
+            <p><i class="publication-legend__dot publication-legend__dot--accepted"></i><span>Accepted</span><strong>8 / 12 — 67%</strong></p>
+            <p><i class="publication-legend__dot publication-legend__dot--review"></i><span>Under review</span><strong>4 / 12 — 33%</strong></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    -->
+
+    <div class="publication-filters" id="publicationFilters" hidden>
+      <div class="publication-toolbar">
+        <label class="publication-search">Search publications
+          <input id="publicationQuery" type="search" placeholder="Search titles, authors, or research areas…" aria-controls="publicationList">
+        </label>
+        <label>Publication type<select id="publicationType" aria-controls="publicationList"><option value="All">All types</option></select></label>
+        <label>Year<select id="publicationYear" aria-controls="publicationList"><option value="All">All years</option></select></label>
+        <label>Research area<select id="publicationArea" aria-controls="publicationList"><option value="All">All areas</option></select></label>
+      </div>
+      <div class="publication-results">
+        <span id="publicationCount" role="status" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-reset-publications>Reset filters</button>
+      </div>
+    </div>
+
+    <div class="pubslider">
+      <div class="pubslider__track" id="publicationList">
+        <article class="pubcard" data-type="Journal Articles" data-year="2026" data-area="Physics-informed learning" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/MTPINN.png" alt="ReliefNet methodology figure — replace with actual figure" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">IEEE Transactions on Instrumentation and Measurement · Q1 · 2026</p>
+            <div class="pubcard__content">
+              <h3>Physics-Guided Multiphase Flow Metering and Regime Identification Using Multi-Task PINNs with Condition-Aware Visualization</h3>
+              <a class="pubcard__doi mono" href="#" data-placeholder="doi-multiphase">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="Journal Articles" data-year="2026" data-area="Physics-informed learning" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/PIMNN.png" alt="PIMNN method" data-placeholder="research-fig-2">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">Process Safety and Environmental Protection · Q1 · 2026</p>
+            <div class="pubcard__content">
+              <h3>Physics-informed multi-task neural network for simultaneous leak detection, diameter estimation, and localization in multiphase pipelines</h3>
+              <a class="pubcard__doi mono" href="https://doi.org/10.1016/j.psep.2026.109609" data-placeholder="doi-PIMNN">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="Journal Articles" data-year="2026" data-area="Multimodal AI" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/reliefnet.png" alt="ReliefNet methodology figure — replace with actual figure" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">Progress in Disaster Science · Q1 · 2026</p>
+            <div class="pubcard__content">
+              <h3>ReliefNet: A Knowledge-Driven, Explainable AI Multimodal Framework for Disaster Severity Classification and Humanitarian Decision-Making</h3>
+              <a class="pubcard__doi mono" href="https://doi.org/10.1016/j.pdisas.2026.100528" data-placeholder="doi-reliefnet">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="Journal Articles" data-year="2026" data-area="Physics-informed learning" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/Multiphase.png" alt="ReliefNet methodology figure — replace with actual figure" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">Process Safety and Environmental Protection · Q1 · 2026</p>
+            <div class="pubcard__content">
+              <h3>Multiphase System Leak Detection, Localization, and Dimension Estimation Using Multi-Head Physics-Informed Neural Network</h3>
+              <a class="pubcard__doi mono" href="https://doi.org/10.1016/j.psep.2026.108532" data-placeholder="doi-multiphase">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="Journal Articles" data-year="2026" data-area="Multimodal AI" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/RoadSense.png" alt="ReliefNet methodology figure — replace with actual figure" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">Scientific Data · Q1 · 2026</p>
+            <div class="pubcard__content">
+              <h3>RoadSens-4M: A Multimodal Smartphone &amp; Camera Dataset for Holistic Road-way Analysis</h3>
+              <a class="pubcard__doi mono" href="https://www.nature.com/articles/s41597-026-07072-y">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="Conference Papers" data-year="2025" data-area="Autonomous systems" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/Autonoums_Wheel_Chair.png" alt="ReliefNet methodology figure — replace with actual figure" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">28th Int'l Conf. on Computer &amp; Information Technology · 2025</p>
+            <div class="pubcard__content">
+              <h3>ROS2-Based Autonomous Wheelchair with Adaptive Navigation and LLM-Driven Conversational Control</h3>
+              <a class="pubcard__doi mono" href="https://ieeexplore.ieee.org/document/11490350">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="TDRs" data-year="2026" data-area="Autonomous systems" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/RoboSub26.png" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">RoboSub 2026 · RoboNation</p>
+            <div class="pubcard__content">
+              <h3>Team BengalSub’s Autonomous Underwater Vehicle: Hangor 2.0</h3>
+              <a class="pubcard__doi mono" href="https://robonation.org/app/uploads/sites/4/2026/07/RS26_TDR_TechAutocrats.pdf">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="TDRs" data-year="2026" data-area="Autonomous systems" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/RoboSub25.png" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">RoboSub 2025 · RoboNation</p>
+            <div class="pubcard__content">
+              <h3>Technical Design Report of Hangor 1.0, An Autonomous Underwater Vehicle</h3>
+              <a class="pubcard__doi mono" href="https://www.researchgate.net/profile/Khondokar-Radwanur-Rahman/publication/400783043_Technical_Design_Report_of_Hangor_10_An_Autonomous_Underwater_Vehicle/links/6990159564ca8a38208cea12/Technical-Design-Report-of-Hangor-10-An-Autonomous-Underwater-Vehicle.pdf">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pubcard" data-type="TDRs" data-year="2026" data-area="Autonomous systems" data-status="Not specified">
+          <div class="pubcard__frame">
+            <div class="pubcard__figure">
+              <img src="assets/images/research/RoboBoat26.png" data-placeholder="research-fig-1">
+            </div>
+          </div>
+          <div class="pubcard__body">
+            <p class="pubcard__journal mono">RoboBoat 2026 · RoboNation</p>
+            <div class="pubcard__content">
+              <h3>RoboBoat 2026: Technical Design Report of BijoyTori 1.0, An Autonomous Surface Vehicle</h3>
+              <a class="pubcard__doi mono" href="https://robonation.org/app/uploads/sites/3/2026/02/TDR_TechAutocrats_RB2026-1.pdf">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="publication-empty" id="publicationEmpty" hidden>
+      <h3>No matching publications</h3>
+      <p>Try a broader search or reset your filters.</p>
+      <button type="button" data-reset-publications>Reset filters</button>
+    </div>
+  </section>
+
