@@ -116,7 +116,6 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
 
 .hero__copy p:not(.eyebrow),
 .projcard__desc,
-.education-item__detail,
 .media__intro,
 .media-card__content p,
 .sitefoot__intro > p:last-child,

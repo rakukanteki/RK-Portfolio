@@ -116,7 +116,6 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
 
 .hero__copy p:not(.eyebrow),
 .projcard__desc,
-.education-item__detail,
 .media__intro,
 .media-card__content p,
 .sitefoot__intro > p:last-child,
@@ -241,92 +240,35 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
-/* Education — compact academic record */
-
-.education-list { border-bottom: 1px solid var(--rule); }
-
-.education-item {
-  position: relative;
-  padding: 23px 8px 20px 0;
-  border-bottom: 1px dotted var(--rule-dark);
-  transition: padding .22s ease, background-color .22s ease;
-}
-
-.education-item:last-child { border-bottom: 0; }
-
-.education-item::before {
-  content: "";
-  position: absolute;
-  top: 17px;
-  bottom: 17px;
-  left: 0;
-  width: 2px;
-  background: var(--blue);
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform .22s ease;
-}
-
-.education-item:hover {
-  padding-left: 16px;
-  background: color-mix(in srgb, var(--blue) 6%, transparent);
-}
-
-.education-item:hover::before { transform: scaleY(1); }
-
-.education-item__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 4px;
-}
-
-.education-item__top h3 {
+.education-list {
+  --logo-size: 48px;
   margin: 0;
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.45;
 }
-
-.education-item__top h3 span { color: var(--muted); font-weight: 500; }
-
-.education-item__top time {
-  flex: 0 0 auto;
-  color: var(--muted);
-  font-size: 13px;
-  font-style: italic;
-  white-space: nowrap;
+.education-list li {
+  display: grid;
+  grid-template-columns: var(--logo-size) minmax(0, 1fr);
+  gap: 16px;
 }
-
-.education-item__degree {
-  margin: 0 0 3px;
-  color: var(--ink);
-  font-size: 14px;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.55;
+.education-list li + li {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
 }
+.education-list img { width: var(--logo-size); height: var(--logo-size); object-fit: contain; }
+.education-list h3 { margin: 0; font: 700 18px/1.35 var(--sans); }
+.education-list p { margin: 0; }
+.education-dates { color: #60656b; font-size: 15px; }
 
-.education-item__detail {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
+@media (max-width: 600px) {
+  .education-list { --logo-size: 36px; }
+  .education-list li { gap: 10px; }
+  .education-list h3 { font-size: 17px; }
+  .education-dates { font-size: 14px; }
 }
-
-.education-item__detail span { color: var(--body); }
-
-@media (max-width: 700px) {
-
-  .education-item { padding-block: 20px 18px; }
-  .education-item__top { display: grid; gap: 3px; }
-  .education-item__top time { grid-row: 2; font-size: 12px; }
-  .education-item:hover { padding-left: 10px; }
-}
-
 /* Publications — profile overview and indexed list */
 
 .publication-overview {
@@ -755,19 +697,15 @@ h1, h2, h3, h4 { text-wrap: pretty; }
 .hero__role { font-family: var(--sans); font-size: var(--type-subtitle); font-weight: 400; line-height: 1.45; }
 .siterail__brandtext { font-family: var(--serif); font-size: 22px; font-weight: 600; }
 .siterail__nav { font-size: 16px; font-weight: 600; }
-.education-item__top h3 {
-  font-family: var(--sans); font-size: var(--type-subtitle); font-weight: 700; line-height: 1.35;
-}
 .projcard__content h3,
 .media-card__content h3 {
   font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: normal;
 }
 .project-detail__header p:not(.eyebrow),
 .project-detail__section p, .project-detail__section li { font-size: var(--type-body); line-height: 1.7; }
-.projcard__desc, .education-item__degree, .education-item__detail,
+.projcard__desc,
 .hero__affiliation, .edurow__body p, .publication-stat dd { font-size: 16px; line-height: 1.6; }
-.education-item__degree, .education-item__top time { font-style: normal; }
-.edurow__time, .education-item__top time,
+.edurow__time,
 .media-card__meta,
 .publication-toolbar label, .publication-results, .publication-more,
 .sitefoot__links span, .sitefoot__base { font-size: var(--type-label); line-height: 1.5; }
