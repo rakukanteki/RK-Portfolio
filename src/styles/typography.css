@@ -27,20 +27,20 @@ h1, h2, h3, h4 { text-wrap: pretty; }
 .hero__role { font-family: var(--sans); font-size: var(--type-subtitle); font-weight: 400; line-height: 1.45; }
 .siterail__brandtext { font-family: var(--serif); font-size: 22px; font-weight: 600; }
 .siterail__nav { font-size: 16px; font-weight: 600; }
-.explog__institution-title, .education-item__top h3 {
+.education-item__top h3 {
   font-family: var(--sans); font-size: var(--type-subtitle); font-weight: 700; line-height: 1.35;
 }
-.explog__body h3, .explog__body h4, .projcard__content h3,
-.media-card__content h3, .reclist__item h3 {
+.projcard__content h3,
+.media-card__content h3 {
   font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: normal;
 }
-.explog__body p:not(.explog__org), .project-detail__header p:not(.eyebrow),
+.project-detail__header p:not(.eyebrow),
 .project-detail__section p, .project-detail__section li { font-size: var(--type-body); line-height: 1.7; }
-.projcard__desc, .reclist__item p, .education-item__degree, .education-item__detail,
+.projcard__desc, .education-item__degree, .education-item__detail,
 .hero__affiliation, .edurow__body p, .publication-stat dd { font-size: 16px; line-height: 1.6; }
 .education-item__degree, .education-item__top time { font-style: normal; }
-.edurow__time, .explog__time, .education-item__top time, .explog__org,
-.media-card__meta, .reclist__year,
+.edurow__time, .education-item__top time,
+.media-card__meta,
 .publication-toolbar label, .publication-results, .publication-more,
 .sitefoot__links span, .sitefoot__base { font-size: var(--type-label); line-height: 1.5; }
 .eyebrow, .sitefoot__eyebrow { font-size: var(--type-label); font-weight: 700; letter-spacing: .08em; }

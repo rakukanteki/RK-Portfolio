@@ -1,0 +1,102 @@
+.hero { padding-bottom: 10px; }
+.updates {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  gap: 5%;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+.profile-links, .news {
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.profile-links { display: grid; padding-top: 6px; }
+.profile-links a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  font-size: 17px;
+}
+.profile-links img { width: 20px; height: 20px; object-fit: contain; }
+.profile-links a:hover, .news a { color: #780606; text-decoration: underline; text-underline-offset: 3px; }
+.news-heading { display: flex; justify-content: space-between; align-items: baseline; }
+.news-heading span, .news time { color: var(--muted); font-size: 14px; }
+.news { max-height: 349px; overflow-y: auto; scrollbar-width: thin; }
+.news li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 14px 14px 0;
+  border-bottom: 1px dashed var(--rule);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.news time { color: #780606; font-variant-numeric: tabular-nums; }
+.collaborators .panel__head { grid-template-columns: auto 1fr auto; }
+.collaborators button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-dark);
+  background: white;
+  color: #780606;
+  cursor: pointer;
+}
+.collaborators button:hover { background: var(--paper-deep); }
+.logo-track ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.logo-track li {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: white;
+}
+.logo-track img { width: 100%; height: 76px; object-fit: contain; }
+.logo-diu img { object-fit: cover; }
+.logo-track .logo-hbku, .logo-track .logo-uiu, .logo-track .logo-ubc { background: #12304b; }
+/* UBC supplies its crest in the top left of a double-resolution sprite. */
+.logo-ubc img { object-fit: none; object-position: 0 -14px; zoom: .5; height: 152px; width: 106px; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-moving .logo-window {
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+  .is-moving .logo-track {
+    display: flex;
+    width: max-content;
+    animation: slide-right 48s linear infinite;
+  }
+  .is-moving ul { display: flex; padding-right: 14px; }
+  .is-moving li { width: 172px; }
+  .is-moving .logo-window.is-dragging { cursor: grabbing; }
+  .is-moving .logo-track img { pointer-events: none; }
+  .is-paused .logo-track,
+  .logo-window:is(.is-hovered, .is-dragging, :focus-visible) .logo-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes slide-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (max-width: 700px) {
+  .updates { grid-template-columns: 1fr; gap: 24px; }
+  .profile-links { grid-template-columns: repeat(2, 1fr); gap: 2px 10px; }
+  .profile-links a { font-size: 15px; gap: 7px; }
+  .news li { gap: 12px; }
+}

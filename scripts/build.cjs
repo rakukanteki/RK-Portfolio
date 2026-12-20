@@ -5,8 +5,8 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const check = process.argv.includes('--check');
-const styles = ['base', 'education', 'publications', 'projects', 'theme', 'typography', 'project-figures'];
-const features = ['navigation', 'active-section', 'publication-filters', 'back-to-top', 'footer-year', 'placeholders'];
+const styles = ['base', 'education', 'publications', 'projects', 'theme', 'typography', 'project-figures', 'updates', 'experience'];
+const features = ['navigation', 'active-section', 'publication-filters', 'back-to-top', 'footer-year', 'placeholders', 'collaborators'];
 
 // Resolve at build time so content remains available without JavaScript or a server.
 const homepage = read('src/layout.html').replace(/\{\{include:([\w/-]+\.html)\}\}/g,

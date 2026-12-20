@@ -1,0 +1,50 @@
+.experience-card {
+  --logo-size: 48px;
+  --logo-gap: 16px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.experience-card ol { margin: 0; padding: 0; list-style: none; }
+.employers > li {
+  display: grid;
+  grid-template-columns: var(--logo-size) minmax(0, 1fr);
+  gap: var(--logo-gap);
+  padding-top: 20px;
+}
+.employers > li + li { margin-top: 20px; border-top: 1px solid var(--rule); }
+.employers img { width: var(--logo-size); height: var(--logo-size); object-fit: contain; }
+.employers :is(h3, h4) { margin: 0; font: 700 18px/1.35 var(--sans); }
+.role-dates { color: #60656b; font-size: 15px; }
+.employers p { margin: 9px 0 0; color: var(--body); text-align: justify; }
+.employers a { color: var(--blue); font-weight: 600; }
+.employers a:hover { text-decoration: underline; }
+.role-timeline li {
+  position: relative;
+  padding-top: 18px;
+  --marker: calc(-1 * var(--logo-gap) - var(--logo-size) / 2);
+}
+.role-timeline li::before, .role-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: var(--marker);
+  transform: translateX(-50%);
+}
+.role-timeline li::before {
+  top: 26px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #899099;
+}
+.role-timeline li:not(:last-child)::after {
+  top: 41px;
+  bottom: -20px;
+  width: 2px;
+  background: var(--rule);
+}
+@media (max-width: 600px) {
+  .experience-card { --logo-size: 36px; --logo-gap: 10px; }
+  .role-dates { font-size: 14px; }
+  .employers :is(h3, h4) { font-size: 17px; }
+  .employers > li > div > p { margin-left: calc(-1 * var(--logo-size) - var(--logo-gap)); }
+}
