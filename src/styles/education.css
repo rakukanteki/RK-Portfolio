@@ -1,27 +1,39 @@
-.education-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 5%;
-  font-size: 16px;
-  line-height: 1.5;
-}
-.education-layout h3 { margin: 0; font: 700 18px/1.35 var(--sans); }
-.education-layout p { margin: 4px 0 0; }
-.education-layout p + h3 { margin-top: 14px; }
-.education-degree {
+.education-list {
   --logo-size: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.education-list li {
   display: grid;
   grid-template-columns: var(--logo-size) minmax(0, 1fr);
   gap: 16px;
 }
-.education-degree img { width: var(--logo-size); height: var(--logo-size); object-fit: contain; }
-.education-dates { margin-top: 4px; color: #60656b; font-size: 15px; }
-
-@media (max-width: 700px) {
-  .education-layout { grid-template-columns: 1fr; }
+.education-list li + li {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
 }
+.education-list img { width: var(--logo-size); height: var(--logo-size); object-fit: contain; }
+.education-list h3 { margin: 0; font: 700 18px/1.35 var(--sans); }
+.education-list p { margin: 0; }
+.education-dates { color: #60656b; font-size: 15px; }
+.education-details {
+  display: grid;
+  grid-template-columns: fit-content(10rem) minmax(0, 1fr);
+  gap: 5px 20px;
+  margin: 12px 0 0;
+}
+.education-details dt { font-weight: 600; }
+.education-details dd { margin: 0; color: var(--body); }
+
 @media (max-width: 600px) {
-  .education-degree { --logo-size: 36px; gap: 10px; }
-  .education-layout h3 { font-size: 17px; }
+  .education-list { --logo-size: 36px; }
+  .education-list li { gap: 10px; }
+  .education-list h3 { font-size: 17px; }
   .education-dates { font-size: 14px; }
+  .education-details { grid-template-columns: 1fr; gap: 0; }
+  .education-details dd + dt { margin-top: 8px; }
 }
