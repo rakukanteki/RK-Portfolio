@@ -182,17 +182,21 @@ main, .sitefoot { width: min(calc(100% - 48px), var(--maxw)); margin: 0 auto; }
 .reclist { margin: 0; padding: 0; list-style: none; }
 .reclist li {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 16px;
   padding: 12px 0;
 }
 .reclist li + li { border-top: 1px solid var(--rule); }
 .reclist__year { color: #780606; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.reclist p { margin: 0; color: var(--body); font-size: 16px; line-height: 1.55; }
+.reclist p { grid-column: 2; margin: 0; color: var(--body); font-size: 16px; line-height: 1.55; }
 .reclist strong { color: var(--ink); font-weight: 700; }
+.reclist a { color: var(--blue); font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.reclist a:hover { color: #780606; }
 @media (max-width: 540px) {
-  .reclist li { grid-template-columns: 1fr; gap: 3px; }
+  .reclist li { grid-template-columns: 1fr auto; gap: 3px 12px; }
+  .reclist p { grid-column: 1 / -1; }
+  .reclist a { grid-area: 1 / 2; }
 }
 /* Contact footer */
 .sitefoot { width: 100%; max-width: none; margin-top: 22px; color: #e9edf2; background: #780606; }
